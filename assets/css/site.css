@@ -1,0 +1,9 @@
+/* 全局补充：与 Tailwind 配合，保证中文可读与 W3C 基础结构 */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+}

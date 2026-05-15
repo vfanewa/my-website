@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="中国象棋课程实验：Java 桌面程序设计与实现（网页精编版）。" />
+    <title>中国象棋实验 · 孙景涵</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              parchment: { 50: "#fdfbf7", 100: "#f5f0e6", 200: "#e8dcc8" },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="../assets/css/site.css" />
+    <link rel="stylesheet" href="../assets/css/blog.css" />
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-parchment-100 to-parchment-50 text-stone-800 antialiased">
+    <div class="mx-auto max-w-2xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
+      <nav class="flex flex-wrap items-center gap-3 text-sm text-stone-600" aria-label="面包屑">
+        <a class="hover:text-stone-900 hover:underline" href="../index.html">主页</a>
+        <span class="text-stone-300">/</span>
+        <a class="hover:text-stone-900 hover:underline" href="index.html">博客</a>
+        <span class="text-stone-300">/</span>
+        <a class="hover:text-stone-900 hover:underline" href="../projects/index.html#xiangqi">项目</a>
+      </nav>
+
+      <header class="mt-8 border-b border-parchment-200 pb-8">
+        <p class="text-xs font-semibold uppercase tracking-wider text-amber-900/65">程序设计 · 精编</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 md:text-[2rem]">中国象棋实验报告</h1>
+        <p class="mt-3 text-sm text-stone-500">孙景涵 · PB23010313 · 据提交版 PDF 与 <code class="rounded bg-parchment-200 px-1 text-stone-700">chess/</code> 工程整理</p>
+      </header>
+
+      <article class="blog-article py-10">
+        <div class="callout">
+          <strong class="text-stone-800">说明。</strong>
+          原始 PDF 中的截图、逐步界面贴图与部分重复性说明在此从略，改为<strong>结构化文字</strong>突出实验目标、设计与模块职责；需要对照界面与细则时请打开文末 PDF。
+        </div>
+
+        <h2>1. 实验目的</h2>
+        <p>
+          在课程约束下实现一款可运行的<strong>中国象棋桌面程序</strong>：完成用户进入系统、对弈主流程与基本规则校验，熟悉面向对象的 GUI 编程与事件驱动模型。
+        </p>
+
+        <h2>2. 环境与工具</h2>
+        <ul>
+          <li>语言与 API：<strong>Java</strong>，图形界面基于 <strong>Swing</strong>。</li>
+          <li>工程形态：IntelliJ 模块（<span class="font-mono text-sm">chess.iml</span>），源码位于 <code class="rounded bg-parchment-200 px-1">chess/src/</code>。</li>
+          <li>运行：配置 JDK 后，以入口类启动（见下节）。</li>
+        </ul>
+
+        <h2>3. 系统结构概览</h2>
+        <p>按包与职责划分，工程主要包含以下层次（与仓库中类名一致）：</p>
+        <ul>
+          <li>
+            <strong>入口</strong>：<code class="text-sm">游戏入口.java</code> — 组装启动流程，进入登录或注册分支。
+          </li>
+          <li>
+            <strong>账户子系统</strong>：<code class="text-sm">LoginJFrame</code>、<code class="text-sm">RegisterJFrame</code> 与用户信息持久化（如
+            <code class="text-sm">用户信息.txt</code>），负责简单鉴权与本地存储。
+          </li>
+          <li>
+            <strong>对弈子系统</strong>：<code class="text-sm">GameJFrame</code> 作为主棋盘窗口；<code class="text-sm">ChessPieces</code> 等封装棋子绘制与落子逻辑；另有选边 / 模式选择界面
+            <code class="text-sm">chooseJFrame</code> 等辅助流程。
+          </li>
+        </ul>
+
+        <h2>4. 功能要点（精编）</h2>
+        <ol>
+          <li><strong>注册与登录</strong>：校验输入合法性，读写本地用户数据，再进入主菜单或对弈。</li>
+          <li><strong>棋盘与走子</strong>：鼠标选取棋子与目标格，触发规则检查与吃子、将军等状态更新。</li>
+          <li><strong>规则实现</strong>：各兵种走法、别腿（如马）、将帅照面等典型约束在控制器中分支实现（细节见源码与 PDF）。</li>
+          <li><strong>交互反馈</strong>：非法走子提示、回合切换与胜负判定等由界面事件回调驱动。</li>
+        </ol>
+
+        <h2>5. 实现体会（节选）</h2>
+        <p>
+          Swing 布局与双缓冲绘制需要仔细处理刷新区域，否则易出现残影；将「规则判定」与「视图绘制」分离后，调试走子逻辑会清晰许多。完整反思、测试用例与界面说明仍以课程提交的 PDF 为准。
+        </p>
+
+        <h2>6. 如何运行源码</h2>
+        <p>
+          在 IDEA 中打开 <code class="rounded bg-parchment-200 px-1">chess</code> 目录，运行
+          <code class="rounded bg-parchment-200 px-1">src/游戏入口.java</code>。更多命令行与 JDK 版本说明见
+          <a class="font-medium text-amber-900 underline underline-offset-2 hover:no-underline" href="../chess/README.md">chess/README.md</a>。
+        </p>
+
+        <footer class="attach">
+          <p class="font-medium text-stone-700">原始材料</p>
+          <p class="mt-1">
+            含截图、完整文字与格式排版：
+            <a class="text-amber-900 underline underline-offset-2 hover:no-underline" href="../中国象棋实验报告孙景涵PB23010313.pdf">中国象棋实验报告孙景涵PB23010313.pdf</a>
+          </p>
+        </footer>
+      </article>
+
+      <p class="pb-12 text-center text-sm text-stone-500">
+        <a class="hover:text-stone-800 hover:underline" href="index.html">← 返回博客列表</a>
+      </p>
+    </div>
+  </body>
+</html>

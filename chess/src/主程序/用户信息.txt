@@ -1,0 +1,11 @@
+badwanfeng WANfeng123 20
+dfdsa 34567 13
+zhangsan 1234 12
+abc 1234567 9
+lisi 12345 5
+wangwu 1234567 3
+abcde 12345 1
+abd 1234 1
+bad 123 0
+123456@. 123456 0
+abcd 123456 0

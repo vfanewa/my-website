@@ -1,0 +1,67 @@
+/* 博客正文排版，与 Tailwind 并存 */
+.blog-article {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: rgb(68 64 60);
+}
+
+.blog-article h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgb(28 25 23);
+  border-left: 4px solid rgba(120 53 15 / 0.35);
+  padding-left: 0.75rem;
+}
+
+.blog-article h2:first-of-type {
+  margin-top: 0;
+}
+
+.blog-article h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: rgb(41 37 36);
+}
+
+.blog-article p {
+  margin-top: 0.75rem;
+}
+
+.blog-article ul,
+.blog-article ol {
+  margin-top: 0.75rem;
+  margin-left: 1.25rem;
+}
+
+.blog-article li {
+  margin-top: 0.35rem;
+}
+
+.blog-article .callout {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(232 220 200);
+  background: rgba(253 251 247 / 0.95);
+  padding: 1rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.blog-article .math {
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-size: 0.98em;
+}
+
+.blog-article footer.attach {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed rgb(232 220 200);
+  font-size: 0.8125rem;
+  color: rgb(120 113 108);
+}

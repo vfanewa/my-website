@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>作业开篇：站点与博客 · 孙景涵</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              parchment: { 50: "#fdfbf7", 100: "#f5f0e6", 200: "#e8dcc8" },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="../assets/css/site.css" />
+    <link rel="stylesheet" href="../assets/css/blog.css" />
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-parchment-100 to-parchment-50 text-stone-800 antialiased">
+    <div class="mx-auto max-w-2xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
+      <nav class="flex flex-wrap items-center gap-3 text-sm text-stone-600" aria-label="面包屑">
+        <a class="hover:text-stone-900 hover:underline" href="../index.html">主页</a>
+        <span class="text-stone-300">/</span>
+        <a class="hover:text-stone-900 hover:underline" href="index.html">博客</a>
+      </nav>
+
+      <header class="mt-8 border-b border-parchment-200 pb-8">
+        <p class="text-xs font-semibold uppercase tracking-wider text-amber-900/65">Meta</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 md:text-[2rem]">作业开篇：站点与博客</h1>
+        <p class="mt-3 text-sm text-stone-500">孙景涵 · 算法基础大作业</p>
+      </header>
+
+      <article class="blog-article py-10">
+        <p>
+          本站为算法基础课程大作业的个人主页，采用 <strong>HTML5</strong> 与 <strong>Tailwind CSS（CDN）</strong> 搭建，配合少量自定义样式（<code class="rounded bg-parchment-200 px-1 text-sm">assets/css/</code>），在常见桌面与移动视口下保持可读版心与导航。
+        </p>
+        <h2>博客的定位</h2>
+        <p>
+          「博客」栏目中的正文为<strong>网页精编版</strong>：根据原先撰写的 PDF 报告整理而来，删去冗长推导与重复贴图，用分节标题与摘要框突出结构；若需核对公式编号、证明细节或实验截图，请使用各文末附带的<strong>原始 PDF / 笔记本</strong>链接。
+        </p>
+        <div class="callout">
+          目录约定：<code class="text-sm">index.html</code> 为主页，<code class="text-sm">blog/</code> 为文章，
+          <code class="text-sm">projects/</code> 汇总附件与源码入口，与 <code class="text-sm">claude.md</code> 中的说明一致。
+        </div>
+        <p>
+          更多文章请返回
+          <a class="font-medium text-amber-900 underline underline-offset-2 hover:no-underline" href="index.html">博客列表</a>；附件与工程索引见
+          <a class="font-medium text-amber-900 underline underline-offset-2 hover:no-underline" href="../projects/index.html">项目区</a>。
+        </p>
+      </article>
+
+      <p class="pb-12 text-center text-sm text-stone-500">
+        <a class="hover:text-stone-800 hover:underline" href="index.html">← 返回博客列表</a>
+      </p>
+    </div>
+  </body>
+</html>

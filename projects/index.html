@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>论文与项目 · 孙景涵</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              parchment: {
+                50: "#fdfbf7",
+                100: "#f5f0e6",
+                200: "#e8dcc8",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="../assets/css/site.css" />
+  </head>
+  <body class="min-h-screen bg-parchment-50 text-stone-800 antialiased">
+    <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 md:py-12 lg:max-w-5xl lg:px-8">
+      <header class="border-b border-parchment-200 pb-6">
+        <p class="text-xs font-medium uppercase tracking-widest text-stone-500">Projects</p>
+        <h1 class="mt-1 text-2xl font-semibold text-stone-900 md:text-3xl">论文与课程项目</h1>
+        <p class="mt-3 max-w-2xl text-sm text-stone-600 md:text-base">
+          汇总报告 PDF、可下载附件与源码目录；与
+          <a class="font-medium text-stone-900 underline underline-offset-2 hover:no-underline" href="../blog/index.html"
+            >博客</a
+          >
+          中的精编正文对应，完整排版仍以 PDF / 笔记本为准。
+        </p>
+        <nav class="mt-4 text-sm" aria-label="面包屑">
+          <a class="text-stone-600 underline-offset-4 hover:text-stone-900 hover:underline" href="../index.html"
+            >返回主页</a
+          >
+        </nav>
+      </header>
+
+      <main class="space-y-12 py-10 md:space-y-14 md:py-12">
+        <section
+          id="center-focus"
+          class="scroll-mt-24 rounded-lg border border-parchment-200 bg-parchment-100/60 p-6 md:p-8"
+          aria-labelledby="center-focus-heading"
+        >
+          <h2 id="center-focus-heading" class="text-lg font-semibold text-stone-900 md:text-xl">
+            中心焦点：判定与数值进展
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600 md:text-base">
+            两篇报告（网页精编 + PDF）；数值进展配套 Wolfram Mathematica 笔记本。
+          </p>
+          <ul class="mt-6 space-y-3 text-sm md:text-base">
+            <li class="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <a
+                class="font-medium text-stone-900 underline underline-offset-2 hover:no-underline"
+                href="../blog/post-center-judge.html"
+                >博客：中心焦点判定</a
+              >
+              <a
+                class="text-stone-600 underline-offset-2 hover:text-stone-900 hover:underline"
+                href="../中心焦点判定.pdf"
+                download
+                >直接下载 PDF</a
+              >
+            </li>
+            <li class="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <a
+                class="font-medium text-stone-900 underline underline-offset-2 hover:no-underline"
+                href="../blog/post-center-numeric.html"
+                >博客：中心焦点数值方法进展</a
+              >
+              <a
+                class="text-stone-600 underline-offset-2 hover:text-stone-900 hover:underline"
+                href="../中心焦点数值方法进展.pdf"
+                download
+                >直接下载 PDF</a
+              >
+              <a
+                class="text-stone-600 underline-offset-2 hover:text-stone-900 hover:underline"
+                href="../中心焦点计算.nb"
+                download
+                >下载 <code class="rounded bg-parchment-200 px-1 text-xs text-stone-800">中心焦点计算.nb</code></a
+              >
+            </li>
+          </ul>
+        </section>
+
+        <section
+          id="xiangqi"
+          class="scroll-mt-24 rounded-lg border border-parchment-200 bg-parchment-100/60 p-6 md:p-8"
+          aria-labelledby="xiangqi-heading"
+        >
+          <h2 id="xiangqi-heading" class="text-lg font-semibold text-stone-900 md:text-xl">
+            中国象棋（Java 实验）
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600 md:text-base">
+            网页版实验笔记 + 完整 PDF；对弈与界面逻辑在 <code class="rounded bg-parchment-200 px-1 text-stone-800">chess/</code>
+            工程，建议用 IntelliJ IDEA 打开后运行入口类。
+          </p>
+          <ul class="mt-6 space-y-3 text-sm md:text-base">
+            <li>
+              <a
+                class="font-medium text-stone-900 underline underline-offset-2 hover:no-underline"
+                href="../blog/post-xiangqi.html"
+                >博客：中国象棋实验（精编）</a
+              >
+            </li>
+            <li>
+              <a
+                class="text-stone-600 underline-offset-2 hover:text-stone-900 hover:underline"
+                href="../中国象棋实验报告孙景涵PB23010313.pdf"
+                download
+                >直接下载 PDF</a
+              >
+            </li>
+            <li class="flex flex-wrap items-center gap-x-2">
+              <span class="font-medium text-stone-900">项目文件：</span>
+              <a
+                class="text-stone-600 underline-offset-2 hover:text-stone-900 hover:underline"
+                href="../chess.zip"
+                download
+                >下载 chess.zip (完整源码包)</a
+              >
+              <span class="text-stone-400">|</span>
+              <a
+                class="text-stone-600 underline-offset-2 hover:text-stone-900 hover:underline"
+                href="../chess/"
+                >浏览源码目录</a
+              >
+            </li>
+            <li class="text-stone-600">
+              · 入口类：
+              <code class="rounded bg-parchment-200 px-1 text-xs text-stone-800">chess/src/游戏入口.java</code>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

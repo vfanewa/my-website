@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="焦点量 ηₖ 的通用解析公式与 Mathematica 数值实验（精编）。" />
+    <title>中心焦点数值方法进展 · 孙景涵</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              parchment: { 50: "#fdfbf7", 100: "#f5f0e6", 200: "#e8dcc8" },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="../assets/css/site.css" />
+    <link rel="stylesheet" href="../assets/css/blog.css" />
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-parchment-100 to-parchment-50 text-stone-800 antialiased">
+    <div class="mx-auto max-w-2xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
+      <nav class="flex flex-wrap items-center gap-3 text-sm text-stone-600" aria-label="面包屑">
+        <a class="hover:text-stone-900 hover:underline" href="../index.html">主页</a>
+        <span class="text-stone-300">/</span>
+        <a class="hover:text-stone-900 hover:underline" href="index.html">博客</a>
+      </nav>
+
+      <header class="mt-8 border-b border-parchment-200 pb-8">
+        <p class="text-xs font-semibold uppercase tracking-wider text-amber-900/65">数值方法 · 精编</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 md:text-[2rem]">中心焦点数值方法进展</h1>
+        <p class="mt-3 text-sm text-stone-500">孙景涵 · 据课程报告整理；代码见 Mathematica 笔记本</p>
+      </header>
+
+      <article class="blog-article py-10">
+        <div class="callout">
+          <strong class="text-stone-800">动机。</strong>
+          传统做法在求高阶焦点量时需要<strong>手算冗长的中间式</strong>再录入程序。这里把报告中的两条「通用解析骨架」单独抽出：一条用于
+          <span class="math">du<sub>k</sub>/dθ</span> 的求和分解，一条用于从展开后的 <span class="math">P(r,θ), S(r,θ)</span> 中读出
+          <span class="math">R<sub>k</sub>(θ)</span>，从而在 Mathematica 里<strong>只写通用模板</strong>即可递推到指定阶数。
+        </div>
+
+        <h2>1. du<sub>k</sub>/dθ 的求和形式</h2>
+        <p>
+          对任意整数 <span class="math">k ≥ 2</span>，报告给出
+        </p>
+        <p class="callout math">
+          du<sub>k</sub>/dθ = Σ<sub>m=2</sub><sup>k</sup> R<sub>m</sub>(θ) · c<sub>k,m</sub>(θ)，
+        </p>
+        <p>
+          其中 <span class="math">c<sub>k,m</sub>(θ)</span> 来自把 (∑<span class="math">u<sub>j</sub></span>r₀<sup>j</sup>)<sup>m</sup> 展开后
+          <span class="math">r₀<sup>k</sup></span> 项的系数。把「<span class="math">m</span> 个因子中各取若干阶」看成组合分配问题，可得系数为多项式因子与阶乘的比（原报告中的多重和公式）；实现时只需按该组合结构<strong>程序化枚举</strong>，而无需对每一阶单独手推。
+        </p>
+
+        <h2>2. 焦点量 η<sub>k</sub> 的积分闭式</h2>
+        <p>
+          在得到 <span class="math">du<sub>k</sub>/dθ</span> 后，焦点量定义为一周积分：
+        </p>
+        <p class="callout math">
+          η<sub>k</sub> = ∫₀<sup>2π</sup> (du<sub>k</sub>/dθ) dθ，&nbsp; k ≥ 2；&nbsp; η₁ = 1。
+        </p>
+        <p>
+          于是「算 η<sub>k</sub>」转化为「算 du<sub>k</sub>/dθ 中各 Fourier 模式的积分」——适合符号系统自动化。
+        </p>
+
+        <h2>3. R<sub>k</sub>(θ) 的解析求和（思路）</h2>
+        <p>
+          先把方程写成 <span class="math">dr/dθ = P(r,θ)/(1+S(r,θ))</span>，其中 <span class="math">P</span>、<span class="math">S</span> 对
+          <span class="math">r</span> 有多项式展开。对 <span class="math">(1+S)<sup>−1</sup></span> 作形式几何级数，再按
+          <span class="math">r</span> 幂次收集，可得 <span class="math">R<sub>k</sub>(θ)</span> 由 <span class="math">P<sub>j</sub></span> 与
+          <span class="math">S</span> 的各幂次系数卷积而成（原报告给出与 <span class="math">c<sub>t,ℓ</sub><sup>(S)</sup></span> 类似的组合公式）。实现上，<strong>同一套代码</strong>可生成任意阶的
+          <span class="math">R<sub>k</sub></span>，再代入上一节的积分。
+        </p>
+
+        <h2>4. Mathematica 实验与耗时</h2>
+        <p>
+          在笔记本中写入上述通用表达式后，对一组测试系数（报告中的初值：<span class="math">a₂₀ = b₂₀ = 1</span>，
+          <span class="math">a₁₁ = 4</span>，<span class="math">b₁₁ = −4</span>，<span class="math">a₀₂ = b₀₂ = −1</span> 等）做计时，得到量级如下（与原文一致，四舍五入展示）：
+        </p>
+        <div class="my-6 overflow-hidden rounded-xl border border-parchment-200 bg-white/90 text-sm shadow-sm">
+          <table class="w-full text-left">
+            <thead class="bg-parchment-100/90 text-xs uppercase tracking-wide text-stone-600">
+              <tr>
+                <th class="px-4 py-3 font-semibold">阶</th>
+                <th class="px-4 py-3 font-semibold">耗时（约）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-parchment-200 text-stone-700">
+              <tr><td class="px-4 py-2.5 font-mono">η₇</td><td class="px-4 py-2.5">6.5 s</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono">η₉</td><td class="px-4 py-2.5">102 s</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono">η₁₁</td><td class="px-4 py-2.5">369 s</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono">η₁₃</td><td class="px-4 py-2.5">810 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          可见：有了统一公式后，<strong>任意阶焦点量在原则上都可机算</strong>，但复杂度随阶数急剧上升。报告还指出：算到
+          <span class="math">η₁₅</span> 时因式子过于庞大，在一小时量级内仍无法完成，已超出当前符号计算环境的舒适区；若不做数值代入、强行保留全部参数符号，则在
+          <span class="math">η₅</span> 附近就已「几乎算不动」——这说明<strong>纯符号展开与纯数值求值</strong>各有限度，实际研究需要折中（模掉高阶、特殊化系数、或混合精度）。
+        </p>
+
+        <h2>5. 小结</h2>
+        <p>
+          数值进展一文的贡献可概括为：用两条通用和式把「手算链条」压缩为「模板 + 组合枚举 + 积分」，并用 Mathematica 验证了可行性及<strong>计算墙</strong>所在的大致阶数。细节推导与完整代码见笔记本与 PDF。
+        </p>
+
+        <footer class="attach">
+          <p class="font-medium text-stone-700">原始材料</p>
+          <p class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+            <a class="text-amber-900 underline underline-offset-2 hover:no-underline" href="../中心焦点数值方法进展.pdf">中心焦点数值方法进展.pdf</a>
+            <a class="text-amber-900 underline underline-offset-2 hover:no-underline" href="../中心焦点计算.nb">中心焦点计算.nb</a>
+          </p>
+        </footer>
+      </article>
+
+      <p class="pb-12 text-center text-sm text-stone-500">
+        <a class="hover:text-stone-800 hover:underline" href="index.html">← 返回博客列表</a>
+      </p>
+    </div>
+  </body>
+</html>

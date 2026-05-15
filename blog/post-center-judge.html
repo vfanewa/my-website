@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="平面细焦点方程的中心焦点判定：Poincaré 映射与焦点量 ηₖ（精编）。" />
+    <title>中心焦点判定 · 孙景涵</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              parchment: { 50: "#fdfbf7", 100: "#f5f0e6", 200: "#e8dcc8" },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="../assets/css/site.css" />
+    <link rel="stylesheet" href="../assets/css/blog.css" />
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-parchment-100 to-parchment-50 text-stone-800 antialiased">
+    <div class="mx-auto max-w-2xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
+      <nav class="flex flex-wrap items-center gap-3 text-sm text-stone-600" aria-label="面包屑">
+        <a class="hover:text-stone-900 hover:underline" href="../index.html">主页</a>
+        <span class="text-stone-300">/</span>
+        <a class="hover:text-stone-900 hover:underline" href="index.html">博客</a>
+      </nav>
+
+      <header class="mt-8 border-b border-parchment-200 pb-8">
+        <p class="text-xs font-semibold uppercase tracking-wider text-amber-900/65">动力系统 · 精编</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 md:text-[2rem]">中心焦点判定</h1>
+        <p class="mt-3 text-sm text-stone-500">孙景涵 · 据课程报告整理，删去冗长推导细节</p>
+      </header>
+
+      <article class="blog-article py-10">
+        <div class="callout">
+          <strong class="text-stone-800">摘要。</strong>
+          考虑平面自治系统在细焦点附近的正规形，利用极坐标与 Poincaré 映射把「闭轨族是否存在」化为对一系列
+          <span class="math">η<sub>k</sub></span>（焦点量 / Lyapunov 常数）的判定。本文只保留<strong>主线索与判据结论</strong>，完整证明与分情形讨论见原始 PDF。
+        </div>
+
+        <h2>1. 基本模型与极坐标</h2>
+        <p>
+          在细焦点附近，二维系统可写为
+          <span class="math">ẋ = −y + f(x, y)</span>，<span class="math">ẏ = x + g(x, y)</span>，其中
+          <span class="math">f, g</span> 在原点的高阶项刻画非线性扰动。引入极坐标
+          <span class="math">x = r cos θ</span>，<span class="math">y = r sin θ</span>，可得
+          <span class="math">ṙ</span> 与 <span class="math">θ̇</span> 的显式表达（原报告式 (2)），从而把轨线写成半径对极角的一阶方程
+          <span class="math">dr/dθ</span>。
+        </p>
+
+        <h2>2. Poincaré 映射与级数展开</h2>
+        <p>
+          在截面 <span class="math">θ = 0</span> 上定义 Poincaré 映射 <span class="math">P(r₀) = r(2π; r₀)</span>：从半径
+          <span class="math">r₀</span> 出发，绕原点一周后回到截面的半径。将解对初值展开
+        </p>
+        <p class="callout math">
+          r(θ; r₀) = u₁(θ)r₀ + u₂(θ)r₀² + u₃(θ)r₀³ + ⋯ ，&nbsp; u₁(0) = 1, u₂(0) = u₃(0) = ⋯ = 0。
+        </p>
+        <p>
+          代回 <span class="math">dr/dθ</span> 的方程并比较 <span class="math">r₀</span> 的同次幂，可递推得到各
+          <span class="math">u<sub>k</sub></span> 所满足的常微分方程，从而得到 Poincaré 映射的系数
+          <span class="math">η<sub>k</sub></span>。奇次项 <span class="math">η₃, η₅, …</span> 决定<strong>稳定性与中心/焦点类型</strong>：若首个非零
+          <span class="math">η<sub>2m+1</sub></span> 出现，则原点为 <span class="math">m</span> 阶细焦点；若形式中心（所有
+          <span class="math">η<sub>2k+1</sub> = 0</span>），则需寻找形式积分或进一步化简。
+        </p>
+
+        <h2>3. 二次项与若干显式判据（删繁版）</h2>
+        <p>
+          当 <span class="math">f, g</span> 从二次项开始，可对系数作标准化，得到
+          <span class="math">η₃</span> 的闭式表达。原报告给出例如
+        </p>
+        <p class="callout math">
+          η₃ = (1/8)[ a₁₁(a₀₂ + a₂₀) − b₁₁(b₀₂ + b₂₀) ]，
+        </p>
+        <p>
+          并在 <span class="math">|a₁₁| + |b₁₁| = 0</span> 与 <span class="math">≠ 0</span> 两种情形下，把系统化为更易分析的一阶方程或特殊坐标。此处从略大量等价变换与中间恒等式，只强调：<strong>判据总是归结为有限个
+          <span class="math">η</span> 的符号与退化条件。</strong>
+        </p>
+
+        <h2>4. 三次正规形与 Hamilton 情形</h2>
+        <p>
+          对立方非线性项，原报告给出形如 (8) 的正规形，并在 <span class="math">ξ = 0</span>、<span class="math">ξ = α = 0</span> 等条件下依次给出
+          <span class="math">η₅, η₇, η₉, η₁₁</span> 的公式。特别地，当存在 Hamilton 结构时，可构造首次积分
+          <span class="math">G(x, y)</span>，从而<strong>形式中心</strong>与<strong>真实中心</strong>的关系更为清晰；若某一步出现非零
+          <span class="math">η<sub>2k+1</sub></span>，则得到<strong>稳定或不稳定焦点</strong>。
+        </p>
+
+        <h2>5. 小结</h2>
+        <p>
+          中心焦点判定的核心是：用 Poincaré 映射的幂级数系数组织一条「焦点量链」，在每一步检查是否出现非零奇次项或是否进入 Hamilton / 可积退化。原 PDF 中的长演算与分情形坐标变换已在此省略，便于在线快速把握结构。
+        </p>
+
+        <footer class="attach">
+          <p class="font-medium text-stone-700">原始材料</p>
+          <p class="mt-1">
+            完整定理表述、全部公式编号与证明：
+            <a class="text-amber-900 underline underline-offset-2 hover:no-underline" href="../中心焦点判定.pdf">中心焦点判定.pdf</a>
+          </p>
+        </footer>
+      </article>
+
+      <p class="pb-12 text-center text-sm text-stone-500">
+        <a class="hover:text-stone-800 hover:underline" href="index.html">← 返回博客列表</a>
+      </p>
+    </div>
+  </body>
+</html>

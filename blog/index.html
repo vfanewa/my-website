@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>博客 · 孙景涵</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              parchment: {
+                50: "#fdfbf7",
+                100: "#f5f0e6",
+                200: "#e8dcc8",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="../assets/css/site.css" />
+    <link rel="stylesheet" href="../assets/css/blog.css" />
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-parchment-100 to-parchment-50 text-stone-800 antialiased">
+    <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+      <header class="text-center md:text-left">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-900/60">Notes</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 md:text-4xl">博客</h1>
+        <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-stone-600 md:mx-0 md:text-base">
+          课程与实验的<strong class="font-semibold text-stone-800">网页精编版</strong>：在原始报告基础上删繁就简，突出思路与结论；完整排版与公式仍以文末 PDF 为准。
+        </p>
+        <nav class="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm md:justify-start" aria-label="站点导航">
+          <a class="text-stone-600 underline-offset-4 hover:text-stone-900 hover:underline" href="../index.html">主页</a>
+          <span class="text-stone-300" aria-hidden="true">/</span>
+          <a class="text-stone-600 underline-offset-4 hover:text-stone-900 hover:underline" href="../projects/index.html">项目区</a>
+        </nav>
+      </header>
+
+      <main class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
+        <a
+          href="post1.html"
+          class="group flex flex-col rounded-2xl border border-parchment-200 bg-white/80 p-6 shadow-sm transition hover:border-amber-900/25 hover:shadow-md md:p-7"
+        >
+          <span class="text-xs font-medium uppercase tracking-wider text-amber-900/70">Meta</span>
+          <h2 class="mt-2 text-lg font-semibold text-stone-900 group-hover:text-amber-950">作业开篇：站点说明</h2>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-stone-600">
+            个人主页技术栈、目录结构与导航说明。
+          </p>
+          <span class="mt-4 text-sm font-medium text-amber-900/80 group-hover:underline">阅读 →</span>
+        </a>
+
+        <a
+          href="post-center-judge.html"
+          class="group flex flex-col rounded-2xl border border-parchment-200 bg-white/80 p-6 shadow-sm transition hover:border-amber-900/25 hover:shadow-md md:p-7"
+        >
+          <span class="text-xs font-medium uppercase tracking-wider text-amber-900/70">动力系统</span>
+          <h2 class="mt-2 text-lg font-semibold text-stone-900 group-hover:text-amber-950">中心焦点判定</h2>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-stone-600">
+            平面细焦点方程：Poincaré 映射、焦点量 <span class="math">η<sub>k</sub></span> 与分岔判据（精编）。
+          </p>
+          <span class="mt-4 text-sm font-medium text-amber-900/80 group-hover:underline">阅读 →</span>
+        </a>
+
+        <a
+          href="post-center-numeric.html"
+          class="group flex flex-col rounded-2xl border border-parchment-200 bg-white/80 p-6 shadow-sm transition hover:border-amber-900/25 hover:shadow-md md:p-7"
+        >
+          <span class="text-xs font-medium uppercase tracking-wider text-amber-900/70">数值方法</span>
+          <h2 class="mt-2 text-lg font-semibold text-stone-900 group-hover:text-amber-950">中心焦点数值方法进展</h2>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-stone-600">
+            焦点量通用公式、Mathematica 实现与计算复杂度观察（精编）。
+          </p>
+          <span class="mt-4 text-sm font-medium text-amber-900/80 group-hover:underline">阅读 →</span>
+        </a>
+
+        <a
+          href="post-xiangqi.html"
+          class="group flex flex-col rounded-2xl border border-parchment-200 bg-white/80 p-6 shadow-sm transition hover:border-amber-900/25 hover:shadow-md md:p-7"
+        >
+          <span class="text-xs font-medium uppercase tracking-wider text-amber-900/70">程序设计</span>
+          <h2 class="mt-2 text-lg font-semibold text-stone-900 group-hover:text-amber-950">中国象棋实验</h2>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-stone-600">
+            Java 桌面象棋：模块划分、功能与工程入口（精编）。
+          </p>
+          <span class="mt-4 text-sm font-medium text-amber-900/80 group-hover:underline">阅读 →</span>
+        </a>
+      </main>
+    </div>
+  </body>
+</html>
